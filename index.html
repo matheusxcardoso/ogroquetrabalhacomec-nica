@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pra Karol 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: #ffc0d6;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("fundo.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  z-index: -2;
+}
+
+/* ELEMENTOS FLUTUANTES */
+.flutuantes span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 28px;
+  animation: subir 10s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 45px;
+  border-radius: 35px;
+  width: 460px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+  z-index: 2;
+}
+
+img {
+  width: 210px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #ff2f6d;
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 24px;
+  color: #333;
+}
+
+.buttons {
+  margin-top: 35px;
+  position: relative;
+  height: 90px;
+}
+
+button {
+  padding: 18px 34px;
+  border: none;
+  border-radius: 45px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#sim {
+  background: #ff2f6d;
+  color: white;
+}
+
+#nao {
+  background: #ccc;
+  position: absolute;
+  left: 250px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flutuantes">
+  <span style="left:10%; animation-delay:0s">💗</span>
+  <span style="left:22%; animation-delay:2s">🌹</span>
+  <span style="left:35%; animation-delay:4s">💖</span>
+  <span style="left:48%; animation-delay:1s">🌸</span>
+  <span style="left:60%; animation-delay:3s">💞</span>
+  <span style="left:72%; animation-delay:5s">🌷</span>
+  <span style="left:85%; animation-delay:6s">💘</span>
+</div>
+
+<div class="card" id="conteudo">
+  <img src="boneco.png">
+
+  <h1>Eu te amo, Karol 💖</h1>
+  <p>Você aceita fazer sacanagens dentro do gol comigo para sempre? 🚗😏</p>
+
+  <div class="buttons">
+    <button id="sim" onclick="confirmar()">SIM 💘</button>
+    <button id="nao" onmouseover="fugir()">NÃO 😶</button>
+  </div>
+</div>
+
+<script>
+function fugir() {
+  const botao = document.getElementById("nao");
+  botao.style.left = Math.random() * 280 + "px";
+  botao.style.top = Math.random() * 60 + "px";
+}
+
+function confirmar() {
+  document.getElementById("conteudo").innerHTML = `
+    <h1>Tem certeza? 💕</h1>
+    <p>Depois disso é pra sempre 😌</p>
+
+    <div class="buttons">
+      <button id="sim" onclick="final()">SIM 💖</button>
+      <button id="nao" onmouseover="fugir()">NÃO 😶</button>
+    </div>
+  `;
+}
+
+function final() {
+  document.getElementById("conteudo").innerHTML = `
+    <h1>Agora não tem volta 💍</h1>
+    <p>
+      2026 tá chegando…<br><br>
+      e eu só quero viver isso com você.
+    </p>
+
+    <div class="buttons">
+      <button id="sim" onclick="revelacao()">tu é foda, Matheus 💘</button>
+    </div>
+  `;
+}
+
+function revelacao() {
+  document.getElementById("conteudo").innerHTML = `
+    <h1>💖</h1>
+    <p>
+      A página diz:<br><br>
+      <strong>às vezes sou romântico.</strong>
+    </p>
+  `;
+}
+</script>
+
+</body>
+</html>
